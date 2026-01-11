@@ -3,7 +3,7 @@ use super::*;
 #[derive(Clone, Debug)]
 pub(crate) struct Transformation3 {
   pub(crate) period: Option<f32>,
-  pub(crate) rotation: UnitQuaternion<f32>,
+  pub(crate) rotation: UnitQuaternion,
   pub(crate) scaling: Vec3f,
   pub(crate) sin: bool,
   pub(crate) space: Space,
@@ -11,17 +11,20 @@ pub(crate) struct Transformation3 {
 }
 
 impl Transformation3 {
-  const SCALING_IDENTITY: Vec3f = Vec3f::new(1.0, 1.0, 1.0);
+  fn scaling_identity() -> Vec3f {
+    Vec3f::new(1.0, 1.0, 1.0)
+  }
 
   pub(crate) fn response(&self, response: f32) -> Mat4f {
     let response = self.period.map_or(response, |period| response % period);
     let response = if self.sin { response.sin() } else { response };
 
-    let scaling = Self::SCALING_IDENTITY + (self.scaling - Self::SCALING_IDENTITY) * response;
+    let scaling =
+      Self::scaling_identity() + (self.scaling - Self::scaling_identity()) * response;
     let rotation = self.rotation.powf(response);
     let translation = self.translation * response;
 
-    let scaling = Mat4f::new_nonuniform_scaling(&scaling);
+    let scaling = <Mat4 as Mat4Ext>::new_nonuniform_scaling(&scaling);
     let rotation = rotation.to_homogeneous();
     let translation = Translation3::from(translation).to_homogeneous();
 
@@ -34,10 +37,10 @@ impl Default for Transformation3 {
     Self {
       period: None,
       rotation: UnitQuaternion::identity(),
-      scaling: Self::SCALING_IDENTITY,
+      scaling: Self::scaling_identity(),
       sin: false,
       space: Space::Rgb,
-      translation: Vec3f::zeros(),
+      translation: Vec3f::ZERO,
     }
   }
 }

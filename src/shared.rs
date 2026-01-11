@@ -60,9 +60,10 @@ impl Shared for Mat3f {
   const SIZE: usize = 48;
 
   fn write_aligned(&self, buffer: &mut [u8]) {
-    for (column, buffer) in self.column_iter().zip(buffer.chunks_mut(f32::SIZE * 4)) {
-      for (scalar, buffer) in column.as_slice().iter().zip(buffer.chunks_mut(f32::SIZE)) {
-        scalar.write_aligned(buffer);
+    for (column, buffer) in self.cols.iter().zip(buffer.chunks_mut(f32::SIZE * 4)) {
+      for (i, scalar) in column.to_array().iter().enumerate() {
+        let start = i * f32::SIZE;
+        buffer[start..start + f32::SIZE].copy_from_slice(&scalar.to_le_bytes());
       }
     }
   }
@@ -73,9 +74,10 @@ impl Shared for Mat3x2f {
   const SIZE: usize = 32;
 
   fn write_aligned(&self, buffer: &mut [u8]) {
-    for (column, buffer) in self.column_iter().zip(buffer.chunks_mut(f32::SIZE * 4)) {
-      for (scalar, buffer) in column.as_slice().iter().zip(buffer.chunks_mut(f32::SIZE)) {
-        scalar.write_aligned(buffer);
+    for (column, buffer) in self.cols.iter().zip(buffer.chunks_mut(f32::SIZE * 4)) {
+      for (i, scalar) in column.to_array().iter().enumerate() {
+        let start = i * f32::SIZE;
+        buffer[start..start + f32::SIZE].copy_from_slice(&scalar.to_le_bytes());
       }
     }
   }
@@ -86,9 +88,10 @@ impl Shared for Mat2x3f {
   const SIZE: usize = 24;
 
   fn write_aligned(&self, buffer: &mut [u8]) {
-    for (column, buffer) in self.column_iter().zip(buffer.chunks_mut(f32::SIZE * 2)) {
-      for (scalar, buffer) in column.as_slice().iter().zip(buffer.chunks_mut(f32::SIZE)) {
-        scalar.write_aligned(buffer);
+    for (column, buffer) in self.cols.iter().zip(buffer.chunks_mut(f32::SIZE * 2)) {
+      for (i, scalar) in column.to_array().iter().enumerate() {
+        let start = i * f32::SIZE;
+        buffer[start..start + f32::SIZE].copy_from_slice(&scalar.to_le_bytes());
       }
     }
   }
@@ -99,8 +102,9 @@ impl Shared for Mat4f {
   const SIZE: usize = 64;
 
   fn write_aligned(&self, buffer: &mut [u8]) {
-    for (scalar, buffer) in self.as_slice().iter().zip(buffer.chunks_mut(f32::SIZE)) {
-      scalar.write_aligned(buffer);
+    for (i, scalar) in self.to_cols_array().iter().enumerate() {
+      let start = i * f32::SIZE;
+      buffer[start..start + f32::SIZE].copy_from_slice(&scalar.to_le_bytes());
     }
   }
 }
@@ -110,9 +114,10 @@ impl Shared for Mat3x4f {
   const SIZE: usize = 64;
 
   fn write_aligned(&self, buffer: &mut [u8]) {
-    for (column, buffer) in self.column_iter().zip(buffer.chunks_mut(f32::SIZE * 4)) {
-      for (scalar, buffer) in column.as_slice().iter().zip(buffer.chunks_mut(f32::SIZE)) {
-        scalar.write_aligned(buffer);
+    for (column, buffer) in self.cols.iter().zip(buffer.chunks_mut(f32::SIZE * 4)) {
+      for (i, scalar) in column.to_array().iter().enumerate() {
+        let start = i * f32::SIZE;
+        buffer[start..start + f32::SIZE].copy_from_slice(&scalar.to_le_bytes());
       }
     }
   }
@@ -123,8 +128,9 @@ impl Shared for Vec2f {
   const SIZE: usize = 8;
 
   fn write_aligned(&self, buffer: &mut [u8]) {
-    for (scalar, buffer) in self.as_slice().iter().zip(buffer.chunks_mut(f32::SIZE)) {
-      scalar.write_aligned(buffer);
+    for (i, scalar) in self.to_array().iter().enumerate() {
+      let start = i * f32::SIZE;
+      buffer[start..start + f32::SIZE].copy_from_slice(&scalar.to_le_bytes());
     }
   }
 }
@@ -134,8 +140,9 @@ impl Shared for Vec4f {
   const SIZE: usize = 16;
 
   fn write_aligned(&self, buffer: &mut [u8]) {
-    for (scalar, buffer) in self.as_slice().iter().zip(buffer.chunks_mut(u32::SIZE)) {
-      scalar.write_aligned(buffer);
+    for (i, scalar) in self.to_array().iter().enumerate() {
+      let start = i * f32::SIZE;
+      buffer[start..start + f32::SIZE].copy_from_slice(&scalar.to_le_bytes());
     }
   }
 }

@@ -52,7 +52,7 @@ impl Space {
     match self {
       Self::Blaster => YIQ.transpose().to_homogeneous(),
       Self::CenteredRgb => CENTERED_RGB,
-      Self::Rgb => Mat4f::identity(),
+      Self::Rgb => Mat4::IDENTITY,
       Self::Ycgco => YCGCO.to_homogeneous(),
       Self::Yiq => YIQ.to_homogeneous(),
     }
@@ -62,7 +62,7 @@ impl Space {
     match self {
       Self::Blaster => YIQ_INVERSE.transpose().to_homogeneous(),
       Self::CenteredRgb => CENTERED_RGB_INVERSE,
-      Self::Rgb => Mat4f::identity(),
+      Self::Rgb => Mat4::IDENTITY,
       Self::Ycgco => YCGCO_INVERSE.to_homogeneous(),
       Self::Yiq => YIQ_INVERSE.to_homogeneous(),
     }

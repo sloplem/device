@@ -206,7 +206,7 @@ impl Preset {
       Self::RotateRedResponsive => Filter {
         color_response: Transformation3 {
           space: Space::CenteredRgb,
-          rotation: UnitQuaternion::from_axis_angle(&Axis::Red.axis(), 0.38 * TAU),
+          rotation: UnitQuaternion::from_axis_angle(Axis::Red.axis(), 0.38 * TAU),
           ..default()
         },
         ..default()
@@ -214,7 +214,7 @@ impl Preset {
       Self::RotateRedVelocity => Filter {
         color_velocity: Transformation3 {
           space: Space::CenteredRgb,
-          rotation: UnitQuaternion::from_axis_angle(&Axis::Red.axis(), 0.1 * TAU),
+          rotation: UnitQuaternion::from_axis_angle(Axis::Red.axis(), 0.1 * TAU),
           ..default()
         },
         ..default()
@@ -222,7 +222,7 @@ impl Preset {
       Self::RotateGreenVelocity => Filter {
         color_velocity: Transformation3 {
           space: Space::CenteredRgb,
-          rotation: UnitQuaternion::from_axis_angle(&Axis::Green.axis(), 0.1 * TAU),
+          rotation: UnitQuaternion::from_axis_angle(Axis::Green.axis(), 0.1 * TAU),
           ..default()
         },
         ..default()
@@ -230,7 +230,7 @@ impl Preset {
       Self::RotateBlueVelocity => Filter {
         color_velocity: Transformation3 {
           space: Space::CenteredRgb,
-          rotation: UnitQuaternion::from_axis_angle(&Axis::Blue.axis(), 0.1 * TAU),
+          rotation: UnitQuaternion::from_axis_angle(Axis::Blue.axis(), 0.1 * TAU),
           ..default()
         },
         ..default()
@@ -265,7 +265,7 @@ impl Preset {
       Self::RotateResponsive => Filter {
         color_response: Transformation3 {
           space: Space::Yiq,
-          rotation: UnitQuaternion::from_axis_angle(&Vec3f::x_axis(), 0.38 * TAU),
+          rotation: UnitQuaternion::from_axis_angle(Vec3f::x_axis(), 0.38 * TAU),
           ..default()
         },
         ..default()

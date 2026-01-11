@@ -71,7 +71,6 @@ use {
     tempo::Tempo,
     tick::Tick,
     tiling::Tiling,
-    to_affine::ToAffine,
     track::Track,
     transformation2::Transformation2,
     transformation3::Transformation3,
@@ -94,9 +93,6 @@ use {
   hound::{WavSpec, WavWriter},
   indicatif::{ProgressBar, ProgressStyle},
   midly::num::u7,
-  nalgebra::{
-    Rotation2, Translation2, Translation3, Unit, UnitQuaternion, Vector2, matrix, vector,
-  },
   parley::{FontContext, FontFamily, FontStack, FontWeight, GenericFamily, LayoutContext},
   rand::{Rng, SeedableRng, prelude::SliceRandom, rngs::SmallRng, seq::IndexedRandom},
   regex::{Regex, RegexBuilder},
@@ -207,6 +203,7 @@ mod into_utf8_path;
 mod media;
 mod media_handle;
 mod message;
+mod math;
 mod mirror;
 mod mode;
 mod options;
@@ -269,18 +266,15 @@ const RECORDING: &str = "recording.mp4";
 const TAU: f32 = f32::consts::TAU;
 const TIME: u64 = 4;
 
+// Trivial change for incremental build test - glam v2
 type Result<T = (), E = Error> = std::result::Result<T, E>;
 
-type Mat1x2f = nalgebra::Matrix1x2<f32>;
-type Mat2x3f = nalgebra::Matrix2x3<f32>;
-type Mat3f = nalgebra::Matrix3<f32>;
-type Mat3x2f = nalgebra::Matrix3x2<f32>;
-type Mat3x4f = nalgebra::Matrix3x4<f32>;
-type Mat4f = nalgebra::Matrix4<f32>;
-type Size = nalgebra::Vector2<NonZeroU32>;
-type Vec2f = nalgebra::Vector2<f32>;
-type Vec3f = nalgebra::Vector3<f32>;
-type Vec4f = nalgebra::Vector4<f32>;
+// Re-export math types
+use math::{
+  Mat1x2f, Mat2x3f, Mat3f, Mat3x2f, Mat3x4f, Mat4, Mat4Ext, Mat4f, Rotation2, Size, Translation2,
+  Translation3, Unit, UnitQuaternion, Vec2, Vec2Ext, Vec2f, Vec3Ext, Vec3f, Vec4Swizzles, Vec4f,
+  Vector2,
+};
 
 fn main() {
   env_logger::Builder::new()

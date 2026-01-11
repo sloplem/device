@@ -43,7 +43,7 @@ impl Default for State {
       status: false,
       tile: false,
       transient: Transformation2::default(),
-      velocity: Vec4f::zeros(),
+      velocity: Vec4f::ZERO,
       wrap: true,
     }
   }
@@ -118,7 +118,7 @@ impl State {
   }
 
   pub(crate) fn identity(&mut self) -> &mut Self {
-    self.filter.color = Mat4f::identity();
+    self.filter.color = Mat4::IDENTITY;
     self
   }
 

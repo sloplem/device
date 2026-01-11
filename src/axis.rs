@@ -18,19 +18,19 @@ impl Axis {
 
   pub(crate) fn invert(self) -> Mat4f {
     match self {
-      Self::Red => Mat3f::from_diagonal(&Vec3f::new(-1.0, 1.0, 1.0))
+      Self::Red => Mat3f::from_diagonal(Vec3f::new(-1.0, 1.0, 1.0))
         .to_homogeneous()
         .append_translation(&Vec3f::new(1.0, 0.0, 0.0)),
-      Self::Green => Mat3f::from_diagonal(&Vec3f::new(1.0, -1.0, 1.0))
+      Self::Green => Mat3f::from_diagonal(Vec3f::new(1.0, -1.0, 1.0))
         .to_homogeneous()
         .append_translation(&Vec3f::new(0.0, 1.0, 0.0)),
-      Self::Blue => Mat3f::from_diagonal(&Vec3f::new(1.0, 1.0, -1.0))
+      Self::Blue => Mat3f::from_diagonal(Vec3f::new(1.0, 1.0, -1.0))
         .to_homogeneous()
         .append_translation(&Vec3f::new(0.0, 0.0, 1.0)),
     }
   }
 
   pub(crate) fn rotate(self, angle: f32) -> Mat4f {
-    Space::CenteredRgb.transform(Mat4f::from_axis_angle(&self.axis(), angle))
+    Space::CenteredRgb.transform(<Mat4 as Mat4Ext>::from_axis_angle(self.axis(), angle))
   }
 }

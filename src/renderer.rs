@@ -1301,7 +1301,7 @@ impl Renderer {
           (1.0 - aspect_ratio_correction.y) / 2.0,
         );
 
-        let shift = position.component_mul(&padding);
+        let shift = position * padding;
         let min = padding + shift;
         let max = vector!(1.0, 1.0) - padding + shift;
 

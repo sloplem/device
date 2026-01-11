@@ -30,7 +30,7 @@ impl Default for Filter {
       alpha: 1.0,
       base: 1.0,
       blend_mode: BlendMode::default(),
-      color: Mat4f::identity(),
+      color: Mat4::IDENTITY,
       color_response: Transformation3::default(),
       color_velocity: Transformation3::default(),
       coordinates: false,
@@ -45,7 +45,7 @@ impl Default for Filter {
       position_velocity: Transformation2::default(),
       preset: None,
       repeat: true,
-      rms: Mat1x2f::identity(),
+      rms: Vec2::new(1.0, 0.0),
       wrap: false,
     }
   }
@@ -53,10 +53,11 @@ impl Default for Filter {
 
 impl Filter {
   pub(crate) fn color_uniform(&self, response: f32) -> Mat3x4f {
-    (self.color_response.response(response)
-      * self.color_velocity.response(self.elapsed.as_secs_f32())
-      * self.color)
-      .to_affine()
+    Mat4Ext::to_affine(
+      self.color_response.response(response)
+        * self.color_velocity.response(self.elapsed.as_secs_f32())
+        * self.color,
+    )
   }
 
   pub(crate) fn icon(&self) -> char {
